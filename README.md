@@ -72,11 +72,11 @@ To build and flash the generated projects you also need, once:
 
 ### Your first project
 
-1. Choose the series (**PY32F002A / PY32F002B / PY32F031**), the chip and the package at the top.
+1. On the **Home** page press **Access to MCU Selector** and choose the chip and package (or **File > New Project**). **Access to Example Selector** starts from a ready example, and **File > Load Project** opens a `.py32proj` file.
 2. Click a pin and choose a function, for example `GPIO_Output`, and give it a label such as `LED`.
-3. Add peripherals from **Categories** on the left (for example **UART / USART**), and check **Clock Configuration**.
+3. Choose a peripheral in **Categories** on the left (for example **USART1**), set its **Mode** (for example *Asynchronous*; for the ADC tick **IN0 ... INx**) and its parameters under **Configuration**. Then check **Clock Configuration**.
 4. Open **Project Manager**: set the project name, **Library** (LL or HAL) and **Toolchain / IDE**.
-5. Press **Generate code** and choose an empty folder. Open the folder in VS Code.
+5. Press **GENERATE CODE** and choose an empty folder. Open the folder in VS Code.
 6. Run **PY32: Setup** once, then **PY32: Build** (Ctrl+Shift+B) and **PY32: Flash**, or press F5 to debug.
 7. Write your code between `/* USER CODE BEGIN */` and `/* USER CODE END */`. Change the configuration later and press **Generate code** again: your code is kept, and changed files are backed up in `.py32-backup/`.
 
@@ -88,12 +88,14 @@ Or start from **Examples**: choose one, press Generate code, build and flash.
 |---|---|
 | ![Pinout, dark theme](docs/images/pinout-dark.png) | ![Pin menu with alternate functions](docs/images/pin-menu-dark.png) |
 | **Pinout & Configuration (dark theme)** | **Pin menu: GPIO and alternate functions** |
-| ![Clock Configuration](docs/images/clock.png) | ![ADC form with live sample rate](docs/images/adc-form.png) |
-| **Clock Configuration** | **Peripheral form with live ADC timing** |
-| ![Project Manager and generated code](docs/images/project-manager.png) | ![Problems list](docs/images/problems-dark.png) |
-| **Project Manager and generated code** | **Problems: pin, debug and setup checks** |
+| ![Clock Configuration](docs/images/clock.png) | ![ADC page: IN0 ... INx check boxes and live sample rate](docs/images/adc-form.png) |
+| **Clock Configuration** | **ADC page: IN0 ... INx check boxes, live ADC timing** |
+| ![Project Manager](docs/images/project-manager.png) | ![Problems list](docs/images/problems-dark.png) |
+| **Project Manager** | **Problems: pin, debug and setup checks** |
 | ![Examples](docs/images/examples.png) | ![MCU Selector](docs/images/mcu-selector.png) |
 | **Examples** | **MCU Selector** |
+| ![Home page](docs/images/home.png) | |
+| **Home page** | |
 
 ### Features
 
@@ -111,8 +113,12 @@ The libraries are the official Puya firmware packages (HAL + LL, CMSIS, GCC star
 
 The page follows the STM32CubeMX layout:
 
-- Three main tabs: **Pinout & Configuration**, **Clock Configuration** and **Project Manager**.
+- **Home page**: recent projects, load a project, new project from the MCU Selector or from an example.
+- **Menu bar** (File, Window, Help) and a path bar: Home > chip and package > project and view.
+- Three views: **Pinout & Configuration**, **Clock Configuration** and **Project Manager**, and the **GENERATE CODE** button (its arrow also saves the project as a `.zip` file).
 - The Pinout page has three columns: **Categories** (grouped or A→Z, with search) | **Mode and Configuration** | **Pinout view / System view**.
+- **Categories** lists the peripherals by name, one row per instance (TIM1, TIM2, USART1, SPI1, ...), with a tick on the ones in use.
+- Each peripheral page has a **Mode** section (for example *Asynchronous* for a USART, the clock source and channel modes for a timer, the **IN0 ... INx** check boxes for the ADC) and a **Configuration** section with the tabs **Parameter Settings**, **NVIC Settings**, **DMA Settings** and **GPIO Settings**. Changes apply at once. Parts of a peripheral are tabs of its page: PWM DMA and master / slave sync in a timer, scan and analog watchdog in the ADC.
 - **Light theme** (default) and **dark theme**. Switch with the Theme button; the choice is remembered.
 
 #### Pinout & Configuration
@@ -166,7 +172,7 @@ Invalid settings are reported in **Problems**: pin conflicts, missing pins, cloc
 
 #### LL or HAL
 
-**Project Manager > Library** selects the Puya **LL** (default) or **HAL** library. Every generator writes code for both:
+**Project Manager > Advanced Settings > Driver Selector** selects the Puya **LL** (default) or **HAL** library. Every generator writes code for both:
 
 - LL: `LL_GPIO_Init`, `LL_USART_Init`, `LL_TIM_Init`, ... with `USE_FULL_LL_DRIVER`.
 - HAL: handles (`huart1`, `htim1`, `hadc1`, ...) and `HAL_xxx_Init` calls. The pin and clock setup is inside each peripheral's init function (no MSP file). The interrupt handlers call the HAL IRQ handlers, and `<prefix>_hal_conf.h` is generated.
@@ -175,11 +181,11 @@ The library choice is saved in the project file.
 
 #### Project Manager and code output
 
-- Cards for chip, package, library, clock and project.
-- The generated code with a file selector (`main.c`, `gpio.c`, `usart.c`, `<prefix>_it.c`, ...), **Copy code** and **Download .c**.
-- **Problems** list (errors and warnings).
-- **NVIC table**: every enabled interrupt with its priority (0–3).
-- Project settings: **project name**, **Library** (LL / HAL), **Toolchain / IDE** (VS Code + CMake or PlatformIO), **one .c/.h pair per peripheral**, project folder, **Open project**, **Save .py32proj**, **Generate code**.
+- **Project**: project name and location, **Application Structure** (Advanced: `Core/Src` and `Core/Inc`; Basic: `Src` and `Inc`), **Toolchain / IDE** (VS Code + CMake or PlatformIO), minimum heap and stack size, chip and firmware package.
+- **Code Generator**: **one .c/.h pair per peripheral**, keep user code, backup of the previous files, full assert.
+- **Advanced Settings**: **Driver Selector** (LL / HAL library), the order of the init function calls, *do not generate the function call* and *static* per function.
+- **Window > Code preview**: the generated code with a file selector (`main.c`, `gpio.c`, `usart.c`, `<prefix>_it.c`, ...), **Copy code** and **Download .c**, the **Problems** list (errors and warnings) and the **NVIC table** with every enabled interrupt and its priority (0–3).
+- **File** menu: New Project, Load Project, Save Project, Save Project As, Close Project, recent projects, Generate Report.
 - **Undo / Redo** (Ctrl+Z / Ctrl+Y).
 
 #### Projects: open, change, generate again
@@ -190,13 +196,13 @@ Like an STM32CubeMX `.ioc` project:
 - **Generate code** writes the project into that folder. The first time it asks for a folder; after that it updates the same folder.
 - **Your code is kept**: generated files have `USER CODE BEGIN x` / `USER CODE END x` sections (includes, before `main`, start of `main`, after the init calls, the main loop, interrupt handlers, each peripheral file, and one in `CMakeLists.txt`). Code inside them is carried into the new files. Files you added yourself are not touched.
 - **Safety**: every file that changes is first copied to `.py32-backup/<date-time>/`.
-- **One .c/.h pair per peripheral** (on by default): `main.c` calls `MX_GPIO_Init()`, `MX_USART_Init()`, `MX_ADC_Init()`, ... from `gpio.c/h`, `usart.c/h`, `adc.c/h`. Turn it off to get everything in `main.c`.
+- **One .c/.h pair per peripheral** (on by default): `main.c` calls `MX_GPIO_Init()`, `MX_TIM1_Init()`, `MX_USART1_UART_Init()`, `MX_ADC_Init()`, ... (one function per instance, like STM32CubeMX) from `gpio.c/h`, `tim.c/h`, `usart.c/h`, `adc.c/h`. Turn it off to get them as static functions in `main.c`.
 
 #### VS Code project export
 
 The project contains:
 
-- `src/` (main, one `.c/.h` pair per peripheral, `<prefix>_it.c`, HAL config), `<name>.py32proj` and `py32-project.json`.
+- `Core/Src/` and `Core/Inc/` (main, one `.c/.h` pair per peripheral, `<prefix>_it.c`, HAL config; `Src/` and `Inc/` with the Basic application structure, `src/` for PlatformIO), `<name>.py32proj` and `py32-project.json`. A project generated by version 1.0 into `src/` is moved on the next Generate code, with its USER CODE.
 - `CMakeLists.txt` that builds against the Puya firmware library (drivers, startup file, linker script with the chip's memory sizes) and outputs `.elf`, `.hex` and `.bin`. Library sources are compiled with warnings off; your code with `-Wall`.
 - `.vscode/` with recommended extensions, tasks, a Cortex-Debug launch config (pyOCD) and IntelliSense settings.
 - `tools/py32.ps1` (Windows) and `tools/py32.sh` (Linux/macOS), behind the VS Code tasks:
@@ -237,7 +243,7 @@ The **MCU Selector** button opens a table of every chip and ordering code, like 
 
 The desktop app is the full configurator in its own window, working offline:
 
-- **New / Open / Save / Save As** for `.py32proj` files, with native file dialogs; double-click a `.py32proj` to open it.
+- **File > New Project / Load Project / Save Project / Save Project As** for `.py32proj` files, with native file dialogs; double-click a `.py32proj` to open it.
 - **Generate code** writes straight into the project folder (USER CODE merge, backups in `.py32-backup/`).
 - Saves `.c` files and the VS Code / PlatformIO `.zip` with a normal Save dialog.
 - The exported VS Code project has a task **PY32: Open in Configurator** that opens the project in the desktop app (set `py32.configuratorExe` in `.vscode/settings.json` to the path of the app).
@@ -275,7 +281,7 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 
 ### Reporting bugs
 
-- In the app, press **Report a bug** (top toolbar). It opens a GitHub issue form with the app version, chip, package, library and peripherals already filled in.
+- In the app, choose **Help > Report a bug**. It opens a GitHub issue form with the app version, chip, package, library and peripherals already filled in.
 - Or open **[Issues → New issue](https://github.com/zamanimahdi/PY32-Configurator-App/issues/new/choose)** and pick *Bug report* or *Feature request*.
 - Please add the steps, the error message or build output, and if possible your `.py32proj` (zipped) or a screenshot.
 - A GitHub account is needed to open an issue.
@@ -369,11 +375,11 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 
 ### اولین پروژه
 
-1. بالای صفحه سری (**PY32F002A / PY32F002B / PY32F031**)، تراشه و پکیج را انتخاب کنید.
+1. در صفحه‌ی **Home** دکمه‌ی **Access to MCU Selector** را بزنید و تراشه و پکیج را انتخاب کنید (یا **File > New Project**). با **Access to Example Selector** از یک نمونه‌ی آماده شروع می‌کنید و با **File > Load Project** یک فایل `.py32proj` باز می‌شود.
 2. روی یک پایه کلیک کنید و یک کاربرد انتخاب کنید، مثلاً `GPIO_Output`، و برایش اسم بگذارید، مثلاً `LED`.
-3. از **Categories** در سمت چپ پریفرال اضافه کنید (مثلاً **UART / USART**) و **Clock Configuration** را بررسی کنید.
+3. از **Categories** در سمت چپ یک پریفرال انتخاب کنید (مثلاً **USART1**)، در بخش **Mode** حالتش را تعیین کنید (مثلاً *Asynchronous*؛ برای ADC تیک **IN0 تا INx**) و پارامترها را در بخش **Configuration** تنظیم کنید. بعد **Clock Configuration** را بررسی کنید.
 4. در **Project Manager** نام پروژه، **Library** ‏(LL یا HAL) و **Toolchain / IDE** را انتخاب کنید.
-5. **Generate code** را بزنید و یک پوشه‌ی خالی انتخاب کنید. پوشه را در VS Code باز کنید.
+5. **GENERATE CODE** را بزنید و یک پوشه‌ی خالی انتخاب کنید. پوشه را در VS Code باز کنید.
 6. یک بار **PY32: Setup**، بعد **PY32: Build** ‏(Ctrl+Shift+B) و **PY32: Flash** را اجرا کنید، یا برای دیباگ F5 را بزنید.
 7. کد خودتان را بین `/* USER CODE BEGIN */` و `/* USER CODE END */` بنویسید. اگر بعداً تنظیمات را عوض کنید و دوباره **Generate code** بزنید، کدتان حفظ می‌شود و نسخه‌ی قبلی فایل‌های تغییرکرده در `.py32-backup/` می‌ماند.
 
@@ -385,12 +391,14 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 |---|---|
 | ![Pinout, dark theme](docs/images/pinout-dark.png) | ![Pin menu with alternate functions](docs/images/pin-menu-dark.png) |
 | **نمای پایه‌ها (تم تیره)** | **منوی پایه: GPIO و Alternate Functionها** |
-| ![Clock Configuration](docs/images/clock.png) | ![ADC form with live sample rate](docs/images/adc-form.png) |
-| **تنظیم کلاک** | **فرم پریفرال با محاسبه‌ی زنده‌ی ADC** |
-| ![Project Manager and generated code](docs/images/project-manager.png) | ![Problems list](docs/images/problems-dark.png) |
-| **Project Manager و کد تولیدشده** | **Problems: بررسی پایه‌ها، دیباگ و تنظیمات** |
+| ![Clock Configuration](docs/images/clock.png) | ![ADC page: IN0 ... INx check boxes and live sample rate](docs/images/adc-form.png) |
+| **تنظیم کلاک** | **صفحه‌ی ADC: تیک‌های IN0 تا INx و محاسبه‌ی زنده** |
+| ![Project Manager](docs/images/project-manager.png) | ![Problems list](docs/images/problems-dark.png) |
+| **Project Manager** | **Problems: بررسی پایه‌ها، دیباگ و تنظیمات** |
 | ![Examples](docs/images/examples.png) | ![MCU Selector](docs/images/mcu-selector.png) |
 | **نمونه‌ها** | **MCU Selector** |
+| ![Home page](docs/images/home.png) | |
+| **صفحه‌ی Home** | |
 
 ### امکانات
 
@@ -406,8 +414,11 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 
 #### چیدمان
 
-- چیدمان مثل STM32CubeMX است: سه زبانه‌ی اصلی **Pinout & Configuration**، **Clock Configuration** و **Project Manager**.
+- چیدمان مثل STM32CubeMX است: صفحه‌ی **Home** (پروژه‌های اخیر، باز کردن پروژه، پروژه‌ی جدید از MCU Selector یا از نمونه‌ها)، نوار منو (File، Window، Help) و نوار مسیر.
+- سه نما: **Pinout & Configuration**، **Clock Configuration** و **Project Manager**، و دکمه‌ی **GENERATE CODE** (با فلش کنارش پروژه به‌صورت فایل `.zip` هم ذخیره می‌شود).
 - صفحه‌ی Pinout سه ستون دارد: **Categories** (گروه‌بندی یا الفبایی، با جستجو)، **Mode and Configuration** و **Pinout view / System view**.
+- **Categories** فقط نام پریفرال‌هاست، برای هر نمونه یک سطر (TIM1، ‏TIM2، ‏USART1، ‏SPI1 و ...)، و کنار پریفرال‌های فعال تیک می‌خورد.
+- صفحه‌ی هر پریفرال یک بخش **Mode** دارد (مثلاً *Asynchronous* برای USART، منبع کلاک و حالت کانال‌ها برای تایمر، تیک‌های **IN0 تا INx** برای ADC) و یک بخش **Configuration** با زبانه‌های **Parameter Settings**، **NVIC Settings**، **DMA Settings** و **GPIO Settings**. تغییرها همان لحظه اعمال می‌شوند. بخش‌های وابسته زبانه‌ی همان صفحه‌اند: PWM DMA و همگام‌سازی در تایمر، اسکن و واچ‌داگ آنالوگ در ADC.
 - **تم روشن** (پیش‌فرض) و **تم تیره** دارد و انتخاب ذخیره می‌ماند.
 
 #### Pinout & Configuration
@@ -443,14 +454,15 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 
 #### LL یا HAL
 
-در **Project Manager > Library** کتابخانه‌ی **LL** (پیش‌فرض) یا **HAL** را انتخاب کنید. همه‌ی مولدها برای هر دو کد می‌نویسند: در LL توابع `LL_xxx_Init` با `USE_FULL_LL_DRIVER`، و در HAL هندل‌ها (`huart1`، `htim1`، `hadc1`، ...)، توابع `HAL_xxx_Init`، وقفه‌هایی که تابع IRQ کتابخانه‌ی HAL را صدا می‌زنند و فایل `<prefix>_hal_conf.h`. انتخاب کتابخانه در فایل پروژه ذخیره می‌شود.
+در **Project Manager > Advanced Settings > Driver Selector** کتابخانه‌ی **LL** (پیش‌فرض) یا **HAL** را انتخاب کنید. همه‌ی مولدها برای هر دو کد می‌نویسند: در LL توابع `LL_xxx_Init` با `USE_FULL_LL_DRIVER`، و در HAL هندل‌ها (`huart1`، `htim1`، `hadc1`، ...)، توابع `HAL_xxx_Init`، وقفه‌هایی که تابع IRQ کتابخانه‌ی HAL را صدا می‌زنند و فایل `<prefix>_hal_conf.h`. انتخاب کتابخانه در فایل پروژه ذخیره می‌شود.
 
 #### Project Manager و خروجی کد
 
-- کارت‌های تراشه، پکیج، کتابخانه، کلاک و پروژه.
-- کد تولیدشده با انتخاب فایل، و دکمه‌های **Copy code** و **Download .c**.
-- فهرست **Problems** و **جدول NVIC** (همه‌ی وقفه‌های فعال با اولویت ۰ تا ۳).
-- تنظیمات: **نام پروژه**، **Library**، **Toolchain / IDE** (VS Code + CMake یا PlatformIO)، **یک جفت .c/.h برای هر پریفرال**، پوشه‌ی پروژه، **Open project**، **Save .py32proj** و **Generate code**.
+- **Project**: نام و محل پروژه، **Application Structure** (حالت Advanced: ‏`Core/Src` و `Core/Inc`؛ حالت Basic: ‏`Src` و `Inc`)، **Toolchain / IDE** (VS Code + CMake یا PlatformIO)، حداقل اندازه‌ی heap و stack، تراشه و بسته‌ی firmware.
+- **Code Generator**: **یک جفت .c/.h برای هر پریفرال**، حفظ کد کاربر، پشتیبان فایل‌های قبلی و full assert.
+- **Advanced Settings**: ‏**Driver Selector** (کتابخانه‌ی LL یا HAL)، ترتیب صدا زدن توابع init، و برای هر تابع «فراخوانی تولید نشود» و «static».
+- **Window > Code preview**: کد تولیدشده با انتخاب فایل و دکمه‌های **Copy code** و **Download .c**، فهرست **Problems** و **جدول NVIC** (همه‌ی وقفه‌های فعال با اولویت ۰ تا ۳).
+- منوی **File**: ‏New Project، ‏Load Project، ‏Save Project، ‏Save Project As، ‏Close Project، پروژه‌های اخیر و Generate Report.
 - **Undo / Redo** با Ctrl+Z / Ctrl+Y.
 
 #### پروژه: باز کردن، تغییر، تولید دوباره‌ی کد
@@ -459,11 +471,11 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 - **Generate code** پروژه را در پوشه می‌نویسد؛ بار اول پوشه را می‌پرسد و بعد همان پوشه را به‌روز می‌کند.
 - **کد شما حفظ می‌شود**: کدی که بین `USER CODE BEGIN x` و `USER CODE END x` بنویسید به فایل‌های جدید منتقل می‌شود. فایل‌هایی که خودتان اضافه کرده‌اید دست نمی‌خورند.
 - **پشتیبان**: هر فایلی که تغییر کند اول در `.py32-backup/<تاریخ-ساعت>/` کپی می‌شود.
-- **یک جفت .c/.h برای هر پریفرال** (پیش‌فرض روشن): `main.c` توابع `MX_GPIO_Init()`، `MX_USART_Init()`، `MX_ADC_Init()` و بقیه را صدا می‌زند.
+- **یک جفت .c/.h برای هر پریفرال** (پیش‌فرض روشن): `main.c` توابع `MX_GPIO_Init()`، `MX_TIM1_Init()`، `MX_USART1_UART_Init()`، `MX_ADC_Init()` و بقیه را صدا می‌زند (مثل STM32CubeMX برای هر نمونه یک تابع).
 
 #### خروجی پروژه‌ی VS Code
 
-- پوشه‌ی `src/`، فایل‌های `<name>.py32proj` و `py32-project.json`.
+- پوشه‌های `Core/Src/` و `Core/Inc/` (در ساختار Basic: ‏`Src/` و `Inc/`، در PlatformIO: ‏`src/`)، فایل‌های `<name>.py32proj` و `py32-project.json`. پروژه‌ای که نسخه‌ی 1.0 در `src/` ساخته، در Generate بعدی همراه با USER CODE منتقل می‌شود.
 - `CMakeLists.txt` که با کتابخانه‌ی firmware شرکت Puya بیلد می‌شود و `.elf`، `.hex` و `.bin` می‌دهد.
 - پوشه‌ی `.vscode/` با افزونه‌های پیشنهادی، تسک‌ها، تنظیمات دیباگ Cortex-Debug (pyOCD) و IntelliSense.
 - `tools/py32.ps1` (ویندوز) و `tools/py32.sh` (لینوکس/مک)، با تسک‌های **PY32: Setup** (پیش‌نیازها و دانلود کتابخانه‌ی Puya در `sdk/`)، **PY32: Doctor**، **PY32: Build** (`Ctrl+Shift+B`)، **PY32: Flash (pyOCD)** و **PY32: Clean**.
@@ -493,7 +505,7 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 
 نسخه‌ی دسکتاپ همان ابزار کامل در یک پنجره‌ی جداست و آفلاین کار می‌کند:
 
-- **New / Open / Save / Save As** برای فایل‌های `.py32proj` با پنجره‌های ذخیره و باز کردن خود سیستم‌عامل.
+- **File > New Project / Load Project / Save Project / Save Project As** برای فایل‌های `.py32proj` با پنجره‌های ذخیره و باز کردن خود سیستم‌عامل.
 - **Generate code** مستقیم در پوشه‌ی پروژه می‌نویسد (ادغام USER CODE و backup در `.py32-backup/`).
 - فایل‌های `.c` و `.zip` پروژه‌ی VS Code / PlatformIO با پنجره‌ی Save معمولی ذخیره می‌شوند.
 - پروژه‌ی VS Code تسک **PY32: Open in Configurator** دارد که پروژه را در نسخه‌ی دسکتاپ باز می‌کند (مسیر برنامه را در `py32.configuratorExe` در `.vscode/settings.json` بگذارید).
@@ -522,7 +534,7 @@ py32cfg generate
 
 ### گزارش باگ
 
-- داخل برنامه دکمه‌ی **Report a bug** (نوار بالا) را بزنید. فرم گزارش باگ GitHub باز می‌شود و نسخه‌ی برنامه، تراشه، پکیج، کتابخانه و پریفرال‌ها خودشان پر شده‌اند.
+- داخل برنامه از منوی **Help** گزینه‌ی **Report a bug** را بزنید. فرم گزارش باگ GitHub باز می‌شود و نسخه‌ی برنامه، تراشه، پکیج، کتابخانه و پریفرال‌ها خودشان پر شده‌اند.
 - یا از **[Issues ← New issue](https://github.com/zamanimahdi/PY32-Configurator-App/issues/new/choose)** گزینه‌ی *Bug report* یا *Feature request* را انتخاب کنید.
 - لطفاً مراحل تکرار مشکل، پیام خطا یا خروجی بیلد و در صورت امکان فایل `.py32proj` (فشرده‌شده) یا اسکرین‌شات را اضافه کنید.
 - برای ثبت issue حساب GitHub لازم است.
