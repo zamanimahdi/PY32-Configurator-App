@@ -230,7 +230,7 @@ The **Examples** button lists ready-to-build sample applications for the selecte
 
 #### MCU Selector
 
-The **MCU Selector** button opens a table of every chip and ordering code, like the CubeMX MCU Finder: pins, GPIO, ADC channels, clock, flash/RAM, supply voltage and the peripherals, with search and filters. Click a row to open that chip and package. Parts sold by Lion Electronic (lionelectronic.ir) have a link to the shop page.
+The **MCU Selector** button opens a table of every chip and ordering code, like the CubeMX MCU Finder: pins, GPIO, ADC channels, clock, flash/RAM, supply voltage and the peripherals, with search and filters. Click a row to open that chip and package.
 
 #### Pin checks
 
@@ -492,7 +492,7 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 
 #### MCU Selector
 
-دکمه‌ی **MCU Selector** جدولی از همه‌ی تراشه‌ها و کدهای سفارش را نشان می‌دهد (تعداد پایه، GPIO، کانال ADC، کلاک، Flash/RAM، ولتاژ و پریفرال‌ها) با جستجو و فیلتر. با کلیک روی هر ردیف همان تراشه و پکیج باز می‌شود. تراشه‌هایی که در فروشگاه Lion Electronic (lionelectronic.ir) هستند لینک خرید دارند.
+دکمه‌ی **MCU Selector** جدولی از همه‌ی تراشه‌ها و کدهای سفارش را نشان می‌دهد (تعداد پایه، GPIO، کانال ADC، کلاک، Flash/RAM، ولتاژ و پریفرال‌ها) با جستجو و فیلتر. با کلیک روی هر ردیف همان تراشه و پکیج باز می‌شود.
 
 #### بررسی پایه‌ها
 
