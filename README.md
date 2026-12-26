@@ -54,7 +54,7 @@ Get the files from **[Releases → latest](https://github.com/zamanimahdi/PY32-C
 | Windows 10/11 (x64) | `PY32-Configurator.exe` | One file, no installer. Uses Microsoft Edge WebView2 (built into Windows 11 and updated Windows 10). |
 | Linux x86_64 | `PY32-Configurator-linux-x86_64.tar.gz` | One file, Qt WebEngine inside, runs on most distributions. |
 | macOS 12+ (Apple silicon) | `PY32-Configurator-macos-arm64.zip` | Unzip and move to Applications. |
-| Command line + MCP (Windows) | `py32cfg.exe` | One file, Node.js inside. |
+| Command line + MCP (Windows) | `py32cfg.exe` | Optional. The same tool without a window, for scripts, CI and AI tools. Not needed for normal use. One file, Node.js inside (about 85 MB). |
 | Checksums | `SHA256SUMS.txt` | SHA-256 of every file. |
 
 ### Install and first run
@@ -251,7 +251,9 @@ The desktop app is the full configurator in its own window, working offline:
 
 ### Command line and MCP server (py32cfg)
 
-`py32cfg.exe` runs the same configurator without a window. It works on the `.py32proj` in the current folder, so every step is one command, and every command can print JSON (`--json`). Errors list the allowed values.
+`py32cfg.exe` is optional: to use the configurator you only need the desktop app. It is for people who want to drive the tool from a terminal, a batch file, a CI job or an AI assistant (through MCP). It is large because Node.js and the configurator page are packed inside, so nothing has to be installed.
+
+It runs the same configurator without a window. It works on the `.py32proj` in the current folder, so every step is one command, and every command can print JSON (`--json`). Errors list the allowed values.
 
 ```bash
 py32cfg new --chip PY32F031x8 --package LQFP48 --lib hal --name blinky
@@ -358,7 +360,7 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 | ویندوز ۱۰ و ۱۱ (x64) | `PY32-Configurator.exe` | یک فایل، بدون نصب. از WebView2 مایکروسافت استفاده می‌کند. |
 | لینوکس x86_64 | `PY32-Configurator-linux-x86_64.tar.gz` | Qt WebEngine داخلش هست. |
 | مک ۱۲ به بعد (Apple silicon) | `PY32-Configurator-macos-arm64.zip` | از حالت فشرده خارج کنید و به Applications ببرید. |
-| خط فرمان و MCP (ویندوز) | `py32cfg.exe` | یک فایل، Node.js داخلش هست. |
+| خط فرمان و MCP (ویندوز) | `py32cfg.exe` | اختیاری. همان ابزار بدون پنجره، برای اسکریپت، CI و ابزارهای هوش مصنوعی. برای استفاده‌ی معمولی لازم نیست. یک فایل، Node.js داخلش هست (حدود ۸۵ مگابایت). |
 | چک‌سام | `SHA256SUMS.txt` | SHA-256 همه‌ی فایل‌ها. |
 
 ### نصب و اجرای اول
@@ -513,7 +515,9 @@ Main commands: `families`, `chips`, `pins`, `pin`, `label`, `new`, `chip`, `proj
 
 ### خط فرمان و سرور MCP ‏(py32cfg)
 
-`py32cfg.exe` همان ابزار را بدون پنجره اجرا می‌کند. روی فایل `.py32proj` پوشه‌ی جاری کار می‌کند؛ پس هر مرحله یک دستور است و هر دستور می‌تواند خروجی JSON بدهد (`--json`). پیام‌های خطا مقادیر مجاز را هم می‌گویند.
+`py32cfg.exe` اختیاری است: برای کار با کانفیگوریتور فقط نسخه‌ی دسکتاپ لازم است. این فایل برای کسی است که می‌خواهد ابزار را از ترمینال، فایل batch، یک کار CI یا یک دستیار هوش مصنوعی (از راه MCP) اجرا کند. حجمش زیاد است چون Node.js و صفحه‌ی کانفیگوریتور داخلش بسته‌بندی شده تا چیزی نصب نشود.
+
+همان ابزار را بدون پنجره اجرا می‌کند. روی فایل `.py32proj` پوشه‌ی جاری کار می‌کند؛ پس هر مرحله یک دستور است و هر دستور می‌تواند خروجی JSON بدهد (`--json`). پیام‌های خطا مقادیر مجاز را هم می‌گویند.
 
 </div>
 
